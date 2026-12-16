@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unfiltered Beauty Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#C2185B">
+<link rel="manifest" href="/admin.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studio">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div id="loginView" hidden>
+    <div class="login">
+      <img class="logo" src="/logo.jpg" alt="Unfiltered Beauty logo" style="margin-bottom:18px">
+      <h1 style="font-size:1.9rem">Studio sign in</h1>
+      <p class="muted" style="margin:8px 0 18px">For the studio owner only.</p>
+      <form id="loginForm" class="panel">
+        <label for="lEmail">Email<input id="lEmail" type="email" autocomplete="username" required></label>
+        <label for="lPass">Password<input id="lPass" type="password" autocomplete="current-password" required></label>
+        <div id="loginMsg" class="muted" role="status"></div>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+      <p style="margin-top:18px"><a href="/">Back to the booking site</a></p>
+    </div>
+  </div>
+
+  <div id="appView" hidden>
+    <div class="topbar">
+      <div class="brand"><img src="/logo.jpg" alt=""><span>Studio</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small ghost" id="refreshBtn" type="button">Refresh</button>
+        <a class="btn small ghost" href="/">View website</a>
+        <button class="btn small ghost" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="label">Today</span><b id="stToday">0</b></div>
+      <div class="stat"><span class="label">Next 7 days</span><b id="stWeek">0</b></div>
+      <div class="stat"><span class="label">Fees waiting</span><b id="stFees">0</b></div>
+    </div>
+
+    <h2>Appointments</h2>
+    <div class="tabs" role="group" aria-label="Show">
+      <button class="tab" data-f="upcoming" type="button" aria-pressed="true">Upcoming</button>
+      <button class="tab" data-f="fees" type="button" aria-pressed="false">Fee not paid</button>
+      <button class="tab" data-f="special" type="button" aria-pressed="false">Specials</button>
+      <button class="tab" data-f="past" type="button" aria-pressed="false">Past and cancelled</button>
+    </div>
+    <div id="apptMsg" role="status"></div>
+    <div id="apptList"><div class="empty">Loading appointments…</div></div>
+
+    <details class="add">
+      <summary>Add a booking made on WhatsApp or in person</summary>
+      <div class="panel">
+        <form id="addForm" novalidate>
+          <div class="row">
+            <label for="aName">Client name<input id="aName" required></label>
+            <label for="aPhone">Phone<input id="aPhone" type="tel"></label>
+          </div>
+          <label for="aService">Service<select id="aService"></select></label>
+          <div class="row">
+            <label for="aDate">Date<input id="aDate" type="date" required></label>
+            <label for="aTime">Time<input id="aTime" placeholder="09:00" value="09:00"></label>
+          </div>
+          <label for="aPaid" style="display:flex;gap:10px;align-items:center;font-weight:500"><input id="aPaid" type="checkbox" style="width:auto"> Booking fee already paid</label>
+          <div class="err" id="addErr" role="alert"></div>
+          <button class="btn" type="submit">Add to appointments</button>
+        </form>
+      </div>
+    </details>
+
+    <details class="add">
+      <summary>Opening days, hours, closed dates and the special</summary>
+      <div class="panel">
+        <div style="display:grid;gap:16px">
+          <label for="sSpecial" style="display:flex;gap:10px;align-items:center;font-weight:600"><input id="sSpecial" type="checkbox" style="width:auto"> Show the lash special and group booking on the website (turn on when a special is running)</label>
+          <div>
+            <span class="label">Open on</span>
+            <div class="days" style="margin-top:8px">
+              <label><input type="checkbox" class="sDay" value="1"> Mon</label>
+              <label><input type="checkbox" class="sDay" value="2"> Tue</label>
+              <label><input type="checkbox" class="sDay" value="3"> Wed</label>
+              <label><input type="checkbox" class="sDay" value="4"> Thu</label>
+              <label><input type="checkbox" class="sDay" value="5"> Fri</label>
+              <label><input type="checkbox" class="sDay" value="6"> Sat</label>
+              <label><input type="checkbox" class="sDay" value="0"> Sun</label>
+            </div>
+          </div>
+          <label for="sHours">Opening hours shown on the website<input id="sHours" placeholder="Mon to Sat, 09:00 to 19:00"></label>
+          <label for="sSlots">Appointment times, separated by commas<input id="sSlots" placeholder="09:00, 10:00, 11:00"></label>
+          <div>
+            <span class="label">Closed or fully booked dates</span>
+            <div class="row" style="margin-top:8px;align-items:end">
+              <input id="sOffDate" type="date" aria-label="Date to close">
+              <button class="btn ghost" type="button" id="sOffAdd">Add date</button>
+            </div>
+            <div class="chips" id="sOffList" style="margin-top:10px"></div>
+          </div>
+          <div class="muted" id="sMsg" role="status"></div>
+          <button class="btn" type="button" id="sSave">Save</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

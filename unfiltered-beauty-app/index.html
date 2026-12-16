@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unfiltered Beauty</title>
+<meta name="description" content="Unfiltered Beauty: lash extensions and brows at View Point Salon, Shanghai Street, Windhoek. See prices and book online.">
+<meta name="theme-color" content="#C2185B">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Unfiltered">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="/logo.jpg" alt=""><span id="brandName"></span></div>
+    <nav>
+      <a href="#specials" id="navSpecials">Specials</a>
+      <a href="#prices">Prices</a>
+      <a href="#fee">Booking fee</a>
+      <a href="#aftercare">Aftercare</a>
+      <a href="#find-us">Find us</a>
+      <a href="#book">Book</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="tagline"></p>
+      <div class="actions">
+        <a class="btn" href="#book">Book an appointment</a>
+        <a class="btn ghost" href="#prices">See prices</a>
+      </div>
+    </div>
+    <div style="display:grid;gap:16px;min-width:0">
+    <img class="logo" src="/logo.jpg" alt="Unfiltered Beauty logo: drawn eyes with lashes above the name">
+    <div class="facts">
+      <div><span class="label">Booking fee</span><strong id="factFee"></strong></div>
+      <div><span class="label">Open</span><strong id="factHours"></strong></div>
+      <div><span class="label">Where</span><span id="factWhere"></span></div>
+    </div>
+    </div>
+  </div>
+
+
+  <section id="specials">
+    <h2>Lash special</h2>
+    <p class="sub">Special prices while the offer lasts. Book the special or bring a friend for the group price.</p>
+    <div class="sp-grid">
+      <img class="poster" src="/special.jpg" alt="Lash special poster: YY, W and Classic lashes N$190, cluster lashes N$80, extra N$30 for cat eye">
+      <div class="panel" id="specialList"></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Our work</h2>
+    <div class="gallery">
+      <img src="/work-1.jpg" alt="Close-up of a dark, curled volume lash set on an open eye">
+      <img src="/work-2.jpg" alt="Close-up of a fluffy wispy lash set on a closed eye">
+      <img src="/work-3.jpg" alt="Close-up of a full, dramatic lash set on an open eye">
+      <img src="/work-4.jpg" alt="A fresh black lash set with eye pads in place, seen with a mirror">
+      <img src="/work-5.jpg" alt="Side view of a feathery lash set on a closed eye">
+      <img src="/work-6.jpg" alt="Dark, full lash set on a closed eye, reflected in a small mirror">
+    </div>
+  </section>
+
+  <section id="prices">
+    <h2>Prices</h2>
+    <p class="sub" id="priceSub"></p>
+    <div id="priceList" style="display:grid;gap:22px"></div>
+  </section>
+
+  <section id="fee">
+    <h2>Booking fee</h2>
+    <p class="sub">Your slot is held once the fee is paid.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>How to secure your slot</h3>
+        <ol class="rules" id="feeSteps"></ol>
+        <div class="pay" id="payBox"></div>
+      </div>
+      <div class="panel">
+        <h3>Before you come</h3>
+        <ul class="rules" id="rulesList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="aftercare">
+    <h2>Aftercare and questions</h2>
+    <p class="sub">Look after your lashes and they last longer.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Looking after your lashes</h3>
+        <ul class="rules" id="careList"></ul>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <section id="find-us">
+    <h2>Find us</h2>
+    <div class="panel">
+      <p id="addr" style="font-weight:600"></p>
+      <p class="muted" id="addrNote" style="margin-top:4px"></p>
+      <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap; align-items:center">
+        <a class="btn" id="mapLink" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="btn ghost" id="dirLink" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn ghost" id="chatLink">Chat on WhatsApp</a>
+        <span class="muted" id="phoneLine"></span>
+      </div>
+      <p class="muted" id="socialLine" style="margin-top:14px"></p>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>Book an appointment</h2>
+    <p class="sub">Choose a service and a time. We confirm your slot after the booking fee is paid.</p>
+    <p class="muted" id="offNote" hidden style="margin:-8px 0 14px"></p>
+    <div class="panel" id="formPanel">
+      <form id="bookForm" novalidate>
+        <div class="row">
+          <label for="bName">Your name<input id="bName" autocomplete="name" required></label>
+          <label for="bPhone">Phone or WhatsApp<input id="bPhone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label for="bService">Service<select id="bService" required></select></label>
+        <label for="bCat" id="catRow" style="display:flex;gap:10px;align-items:center;font-weight:500" hidden><input id="bCat" type="checkbox" style="width:auto"> <span id="catLabel"></span></label>
+        <p class="total" id="bTotal"></p>
+        <div class="row">
+          <label for="bDate">Date<input id="bDate" type="date" required></label>
+          <label for="bTime">Time<select id="bTime" required></select></label>
+        </div>
+        <label for="bNotes">Anything we should know? (optional)<textarea id="bNotes" placeholder="Allergies, a lash look you like, a first visit"></textarea></label>
+        <div class="err" id="formErr" role="alert"></div>
+        <button class="btn" type="submit" id="submitBtn">Request this slot</button>
+      </form>
+    </div>
+    <div class="done" id="donePanel" hidden></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
