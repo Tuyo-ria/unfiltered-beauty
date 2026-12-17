@@ -1,13 +1,13 @@
-/* Everything you may want to change lives in this file. Save it, then push to GitHub; Vercel updates the site. */
+  /* Everything you may want to change lives in this file. Save it, then push to GitHub; Vercel updates the site. */
 window.APP = {
   /* Supabase: Project Settings > API. The anon key is meant to be public. Never paste the service_role key here. */
-  supabaseUrl: "https://gscgtpjqpmizyeadyfuv.supabase.co/rest/v1/",
+  supabaseUrl: "https://gscgtpjqpmizyeadyfuv.supabase.co",
   supabaseKey: "sb_publishable_1kS8l-03LWXgPa0NP94qcA_oOlOtjfr",
 
   name: "Unfiltered Beauty",
   tagline: "Lash extensions and brows at View Point Salon, Windhoek. Book online, pay the booking fee, get your slot.",
   currency: "N$",
-  bookingFee: 100,
+  bookingFee: 50,
   extraFee: 30,
   extraLabel: "Cat eye, doll eye or similar style",
   whatsapp: "264813100723",          /* international format, digits only */
